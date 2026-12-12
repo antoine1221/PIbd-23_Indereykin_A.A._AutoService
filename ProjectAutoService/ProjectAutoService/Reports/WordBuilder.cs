@@ -7,7 +7,7 @@ namespace ProjectAutoService.Reports;
 
 internal sealed class WordBuilder
 {
-    private const int PageContentWidth = 9600; // Ширина между полями страницы A4, в двадцатых долях пункта.
+    private const int PageContentWidth = 9600;
     private readonly W.Body _body = new();
 
     public void AddHeading(string text, bool title = false) =>

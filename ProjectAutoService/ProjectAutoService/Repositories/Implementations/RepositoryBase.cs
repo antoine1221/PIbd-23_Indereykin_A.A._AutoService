@@ -6,7 +6,6 @@ namespace ProjectAutoService.Repositories.Implementations;
 
 internal abstract class RepositoryBase(Func<DataContext> createContext, ILogger logger)
 {
-    // Данные для формы нужно загрузить до закрытия контекста.
     protected TResult Run<TResult>(object? input, Func<DataContext, TResult> action,
         Func<TResult, object?> summarize, [CallerMemberName] string operation = "")
     {

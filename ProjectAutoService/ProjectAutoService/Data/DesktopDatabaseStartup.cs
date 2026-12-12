@@ -16,7 +16,7 @@ internal static class DesktopDatabaseStartup
             ? config.GetConnectionString("AutoService") : custom);
         bool isLab = connection.Host == "127.0.0.1" && connection.Port == 55433
             && connection.Database == "autoservice_lab2" && connection.Username == "lab2_owner";
-        // Автоматически применяем миграции только к учебной базе.
+
         if (!isLab) return true;
 
         StartLabServer();
