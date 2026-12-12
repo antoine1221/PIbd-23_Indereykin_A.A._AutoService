@@ -11,6 +11,22 @@ namespace ProjectAutoService
         {
             InitializeComponent();
             _container = container ?? throw new ArgumentNullException(nameof(container));
+            reportsToolStripMenuItem.DropDownItems.Add("Справочники (Word)…", null, (_, _) => ShowReport<DirectoryReportForm>());
+            reportsToolStripMenuItem.DropDownItems.Add("Операции механика (Excel)…", null, (_, _) => ShowReport<MechanicReportForm>());
+            reportsToolStripMenuItem.DropDownItems.Add("Расход запчастей (PDF)…", null, (_, _) => ShowReport<PartsReportForm>());
+        }
+
+        private void ShowReport<T>() where T : Form
+        {
+            try
+            {
+                using var form = _container.Resolve<T>();
+                form.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.GetBaseException().Message, "Не удалось открыть отчёт", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void MechanicsToolStripMenuItem_Click(object sender, EventArgs e)

@@ -1,4 +1,4 @@
-﻿namespace ProjectAutoService
+namespace ProjectAutoService
 {
     partial class FormAutoService
     {
@@ -94,7 +94,7 @@
 
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
             reportsToolStripMenuItem.Size = new Size(60, 20);
-            reportsToolStripMenuItem.Text = "Отчеты";
+            reportsToolStripMenuItem.Text = "Отчёты";
 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;

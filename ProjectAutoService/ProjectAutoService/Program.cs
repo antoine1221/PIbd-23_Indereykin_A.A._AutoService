@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using ProjectAutoService.Data;
+using ProjectAutoService.Reports;
 using ProjectAutoService.Repositories;
 using ProjectAutoService.Repositories.Implementations;
 using Serilog;
@@ -45,6 +46,9 @@ internal static class Program
         container.RegisterType<IServiceWorkRepository, ServiceWorkRepository>();
         container.RegisterType<IServiceOrderRepository, ServiceOrderRepository>();
         container.RegisterType<IPartUsageRepository, PartUsageRepository>();
+        container.RegisterType<DirectoryWordReport>();
+        container.RegisterType<MechanicExcelReport>();
+        container.RegisterType<PartsPdfReport>();
         return container;
     }
 }

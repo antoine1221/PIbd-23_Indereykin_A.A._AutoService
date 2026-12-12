@@ -59,7 +59,7 @@ internal static class DesktopDatabaseStartup
         var data = Path.Combine(root, "pg18-data");
         var ctl = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "PostgreSQL", "18", "bin", "pg_ctl.exe");
         if (!File.Exists(Path.Combine(data, "PG_VERSION")) || !File.Exists(ctl))
-            throw new InvalidOperationException("Учебный экземпляр PostgreSQL 18 не найден. Сначала выполните однократную настройку по README.");
+            throw new InvalidOperationException("Учебный экземпляр PostgreSQL 18 не найден. Убедитесь, что PostgreSQL 18 установлен, и запустите Start-Lab2.ps1 -SetupOnly из папки проекта.");
         int Run(params string[] args)
         {
             var start = new ProcessStartInfo(ctl) { UseShellExecute = false, CreateNoWindow = true };
